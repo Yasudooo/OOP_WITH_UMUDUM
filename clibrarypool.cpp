@@ -170,6 +170,7 @@ CLibraryPool::~CLibraryPool()
         for_delete_lib = libraryStores.back();
         libraryStores.pop_back();
         delete(for_delete_lib);
+        for_delete_lib = nullptr;
     }
 
     while (!Customer.empty())
@@ -177,5 +178,6 @@ CLibraryPool::~CLibraryPool()
         for_delete_person = Customer.back();
         Customer.pop_back();
         delete(for_delete_person);
+        for_delete_person = nullptr;
     }
 }
