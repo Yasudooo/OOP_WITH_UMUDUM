@@ -13,7 +13,7 @@ using namespace std;
 void CDate::setDate(int dd, int mm, int yyyy)
 {
 	if (dd >= 1 && dd <= 31 && (mm + 1) >= 1 && (mm + 1) <= 12 &&
-	    yyyy >= 1900 && yyyy <= 2099)
+		yyyy >= 1900 && yyyy <= 2099)
 	{
 		Day = dd;
 		Month = mm;
@@ -35,6 +35,7 @@ CDate::CDate()
 	*temp_time = time(NULL);
 	temp = localtime(temp_time);
 	setDate(temp->tm_mday, temp->tm_mon + 1, temp->tm_year + 1900);
+	free(temp_time);
 }
 
 // Konstruktor für beliebiges Datum
@@ -43,33 +44,38 @@ CDate::CDate(int dd, int mm, int yyyy) { setDate(dd, mm, yyyy); }
 void CDate::print()
 {
 	cout << setfill('0') << setw(2) << Day << "." << setw(2) << Month << "."
-	     << setw(2) << Year;
+		 << setw(2) << Year;
 }
-
 
 int CDate::load(ifstream &file)
 {
 	string tag, value, line;
 
-	if (!file)
+	if(!file)
 	{
-		cerr << "Öffnen der Datei fehlgeschlagen.\n";
+		cerr << "Datei ist nicht geöffnet\n";
 		return -1;
 	}
 
-	do 
+	do
 	{
 		getline(file, line);
 		parseLine(line, tag, value);
 
-		if (!tag.compare("<day>"))
+		if (!tag.compare("day"))
 			this->Day = stoi(value); // atoi but for strings
 
-		if (!tag.compare("<month>"))
+		if (!tag.compare("month"))
 			this->Month = stoi(value);
 
-		if (!tag.compare("<year>"))
+		if (!tag.compare("year"))
 			this->Year = stoi(value);
 
-	} while ((!file.eof()) && (tag.compare("</date>")));
+	} while ((!file.eof()) && (tag.compare("/date")));
+
+	return 0;
 }
+
+// zeih dir den neusten master und mach neuen branch. Hast dann neuste version
+// achte pls einf darauf immer die neuste version zu haben. Wenn du im graph
+// reinschaust siehst du das vorher gefühlt auf einem ganz anderem code warst

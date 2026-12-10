@@ -11,14 +11,11 @@ class CLibraryPool
 
 public:
 	CLibraryPool(string, CPerson *);
-	CLibraryPool(char *); // constructor to load Data from frile
+	CLibraryPool(const char *);
+	~CLibraryPool();
 	void add(CLibrary *);
 	void add(CPerson *);
 	void print();
-
-	// Speichern (written by Umut):
-	// std:ifstream ist der Datentyp einer mit Open geöffneten file. Und Differenzierung statt pointer
-	// um nullpointer zu vermeiden. Die Differenzierung garantiert quasi ne File.
 };
 
 #endif

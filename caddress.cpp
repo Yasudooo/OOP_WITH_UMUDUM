@@ -66,28 +66,30 @@ int CAddress::load(ifstream &file)
 {
     if (!file)
     {
-        cerr << "Öffnen der Datei fehlgeschlagen.\n";
+        cerr << "Datei ist nicht geöffnet";
         return -1;
     }
 
-	string tag, value, line;
+    string tag, line, value; 
 
-    do
+    do 
     {
         getline(file, line);
-		parseLine(line, tag, value);
+        parseLine(line, tag, value);
 
-        if (!tag.compare("<street>"))
+        if (!tag.compare("street"))
             this->Street = value;
 
-        if (!tag.compare("<number>"))
+        if (!tag.compare("number"))
             this->Number = value;
 
-        if (!tag.compare("<zipcode>"))
+        if (!tag.compare("zipcode"))
             this->Zipcode = value;
 
-        if (!tag.compare("<town>"))
+        if (!tag.compare("town"))
             this->Town = value;
 
-    } while ((!file.eof()) && (tag.compare("</address")));
+    } while (tag.compare("/address") && !file.eof());
+
+    return 0;
 }

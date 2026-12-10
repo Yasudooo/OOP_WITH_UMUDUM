@@ -45,36 +45,49 @@ void CLibrary::add(CMedium *Mediumprt)
 
 int CLibrary::load(std::ifstream &file)
 {
-
 	string line = "";  // Variable für eingelesene Zeile
 	string tag = "";   // Variable für gefundenden <Titel>
 	string value = ""; // Variable für gefundenen >Wert<
 
-	getline(file, line); // Zeile einlesen
+	do
+	{
+		getline(file, line); // Zeile einlesen
 
-	parseLine(line, tag, value);
+		parseLine(line, tag, value);
 
-	if (tag == "name") // nur in kleinbuchstaben weil parseLine alles umwandelt
-	{
-		this->Name = value;
-	}
-	else if (tag == "address")
-	{
-		this->Address.load(file);
-	}
-	else if (tag == "person")
-	{
-		this->Manager->load(file);
-	}
-	else if (tag == "medium")
-	{
-		CMedium *pMedium = new CMedium("", "", CLocation("", ""), 0, (CMedium::eStatus)0); // Speicher reservieren
-		pMedium->load(file);															   // File sachen laden
-		this->Books.push_back(pMedium);													   // Unser neuer Medium an den vektor dranhängen hinten
-	}
-	else
-	{
-		return -1;
-	}
+		if (tag == "name") // nur in kleinbuchstaben weil parseLine alles umwandelt
+		{
+			this->Name = value;
+		}
+		else if (tag == "address")
+		{
+			this->Address.load(file);
+		}
+		else if (tag == "manager")
+		{
+			this->Manager->load(file);
+		}
+		else if (tag == "medium")
+		{
+			CMedium *pMedium = new(nothrow) CMedium("", "", CLocation("", ""), 0, (CMedium::eStatus)0); // Speicher reservieren
+			pMedium->load(file);															   // File sachen laden
+			this->Books.push_back(pMedium);													   // Unser neuer Medium an den vektor dranhängen hinten
+		}
+
+	} while ((!file.eof()) && (tag.compare("/library")));
 	return 1;
+}
+
+CLibrary::~CLibrary()
+{
+	CMedium *for_delete_books = NULL;
+
+	delete (Manager);
+
+	while (!Books.empty())
+	{
+		for_delete_books = Books.back();
+		Books.pop_back();
+		delete (for_delete_books);
+	}
 }
