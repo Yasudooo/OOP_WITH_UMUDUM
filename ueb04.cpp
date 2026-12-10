@@ -17,7 +17,7 @@ using namespace std;
 
 int main()
 {
-   CLibraryPool LP("data.xml");
+   CLibraryPool LP("data4.xml");
 
    LP.print();
    cout << endl;
