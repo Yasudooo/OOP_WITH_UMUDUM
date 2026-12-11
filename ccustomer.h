@@ -4,7 +4,7 @@
 
 class CCustomer: public CPerson
 {
-
+        int CustomerNr;
 };
 
 #endif
