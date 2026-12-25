@@ -56,6 +56,13 @@ void CLibraryPool::add(CLibrary *Store)
     if (Store)
         this->libraryStores.push_back(Store);
 }
+            Customer = alloc_Mem_Person();
+
+            if (Customer)
+            {
+                Customer->load(file);
+                (this->Customer).push_back(Customer);
+            }
 
 void CLibraryPool::print()
 {
@@ -153,6 +160,17 @@ CLibraryPool::CLibraryPool(const char *filename)
                 Customer->load(file);
                 (this->Customer).push_back(Customer);
             }
+        }
+
+		if (!tag.compare("customernr"))
+        {
+			CCustomer::load();
+        }
+
+
+		if (!tag.compare("cemployeenr"))
+        {
+			CEmployeeNr::load();
         }
             
 

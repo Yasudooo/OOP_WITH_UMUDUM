@@ -11,6 +11,9 @@ class CEmployee: virtual public CPerson, public CCustomer
 
 	public :
 
+		// load halt
+		int load(std::ifstream &file);
+
 };
 
 #endif

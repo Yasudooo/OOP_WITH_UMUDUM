@@ -11,6 +11,8 @@ class CCustomer: virtual public CPerson
 
 	public :
 
+	int load(std::ifstream &file);
+
 };
 
 #endif
