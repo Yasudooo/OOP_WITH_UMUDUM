@@ -11,6 +11,8 @@ using namespace std;
 #include "clocation.h"
 #include "caddress.h"
 #include "cperson.h"
+#include "ccustomer.h"
+#include "cemployee.h"
 #include "cmedium.h"
 #include "clibrary.h"
 #include "clibrarypool.h"

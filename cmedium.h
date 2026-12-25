@@ -55,4 +55,6 @@ protected:
 	eStatus Status;
 };
 
+class CPrintedMedium : public CMedium
+
 #endif

@@ -2,8 +2,14 @@
 
 #define CCUSTOMER_H
 
-class CCustomer: public CPerson
+class CCustomer: virtual public CPerson
 {
+	private :
+		int CustomerNr;
+	
+	protected :
+
+	public :
 
 };
 
