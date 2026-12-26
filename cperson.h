@@ -13,7 +13,7 @@ public:
 	CPerson(string Name, CAddress &Address, CDate &Birthday);
 
 	// Dekonstruktor
-	~CPerson();
+	virtual ~CPerson();
 
 	// sonstige Methoden
 	void print();

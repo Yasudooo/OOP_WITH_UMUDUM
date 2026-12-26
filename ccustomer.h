@@ -13,6 +13,10 @@ class CCustomer: virtual public CPerson
 
 	int load(std::ifstream &file);
 
+	virtual ~CCustomer();
+
+	void virtual print();
+
 };
 
 #endif

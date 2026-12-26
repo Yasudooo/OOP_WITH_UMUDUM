@@ -50,3 +50,16 @@ int CCustomer::load(std::ifstream &file)
 
 	return 1;
 }
+
+CCustomer::~CCustomer() {
+
+	cout << "Der Kunde " << this->getName() << " mit der Nummer " << this->CustomerNr << " wird zerstört.\n";
+}
+
+void CCustomer::print(){
+
+	cout << this->getName() << " " << "(Kundennr.: " << this->CustomerNr << ")" << endl;
+	this->getAddress().print();
+	this->getBirthday().print();
+
+}
