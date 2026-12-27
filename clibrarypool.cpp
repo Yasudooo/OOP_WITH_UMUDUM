@@ -17,6 +17,7 @@ using namespace std;
 #include "clibrary.h"
 #include "clibrarypool.h"
 
+
 CPerson *alloc_Mem_Person()
 {
     CAddress dummy_address("dummy", "dummy", "dummy", "dummy");

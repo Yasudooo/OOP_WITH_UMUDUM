@@ -23,10 +23,10 @@ public:
 	CMedium(string, string, CLocation, int, CMedium::eStatus);
 
 	// Dekonstruktor (ein Weiser Mann sagte mal: es kann nur einen geben)
-	~CMedium();
+	virtual ~CMedium();
 
 	// print Methode
-	void print();
+	void virtual print();
 
 	// get Methoden
 	string getTitle();
@@ -55,6 +55,6 @@ protected:
 	eStatus Status;
 };
 
-class CPrintedMedium : public CMedium
+//class CPrintedMedium : public CMedium
 
 #endif
