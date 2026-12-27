@@ -5,9 +5,14 @@
 class CCustomer: virtual public CPerson
 {
 	private :
-		int CustomerNr;
+		string CustomerNr;
 	
 	protected :
+
+		bool CCustomer::parseTag(std::ifstream& file, const string& tag, const string& value) {
+			if (tag == "customernr") { this->CustomerNr = value; return true; }
+			return CPerson::parseTag(file, tag, value);
+		}
 
 	public :
 

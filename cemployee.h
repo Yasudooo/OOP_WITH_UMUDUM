@@ -5,13 +5,18 @@
 class CEmployee: virtual public CPerson, public CCustomer
 {
 	private :
-		int EmployeeNr;
+		string EmployeeNr;
 	
 	protected :
 
+	bool CEmployee::parseTag(std::ifstream& file, const std::string& tag, const std::string& value) {
+		if (tag == "employeenr") { this->EmployeeNr = value; return true; }
+		return CCustomer::parseTag(file, tag, value);
+	}
+
 	public :
 
-		
+		CEmployee(string EmployeeNr, string name, CAddress &Address, CDate &Birthday);
 
 		// load halt
 		int load(std::ifstream &file);
