@@ -11,12 +11,9 @@ using namespace std;
 #include "clocation.h"
 #include "caddress.h"
 #include "cperson.h"
-#include "ccustomer.h"
-#include "cemployee.h"
 #include "cmedium.h"
 #include "clibrary.h"
 #include "clibrarypool.h"
-
 
 CPerson *alloc_Mem_Person()
 {
@@ -154,17 +151,6 @@ CLibraryPool::CLibraryPool(const char *filename)
                 Customer->load(file);
                 (this->Customer).push_back(Customer);
             }
-        }
-
-		if (!tag.compare("customernr"))
-        {
-			CCustomer::load();
-        }
-
-
-		if (!tag.compare("cemployeenr"))
-        {
-			CEmployeeNr::load();
         }
             
 
