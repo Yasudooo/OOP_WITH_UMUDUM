@@ -9,11 +9,7 @@ class CCustomer: virtual public CPerson
 	
 	protected :
 
-		bool CCustomer::parseTag(std::ifstream& file, const string& tag, const string& value) {
-			if (tag == "customernr") { this->CustomerNr = value; return true; }
-			return CPerson::parseTag(file, tag, value);
-		}
-
+		bool parseTag(std::ifstream& file, const string& tag, const string& value);
 	public :
 
 	CCustomer(string CustomerNr, string name, CAddress Address, CDate Birthday);

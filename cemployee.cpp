@@ -52,3 +52,8 @@ void CEmployee::setEmployeeNr(string EmployeeNr){
 string CEmployee::getEmployeeNr(){
 	return this->EmployeeNr;
 }
+
+bool CEmployee::parseTag(std::ifstream& file, const std::string& tag, const std::string& value) {
+	if (tag == "employeenr") { this->EmployeeNr = value; return true; }
+	return CCustomer::parseTag(file, tag, value);
+}

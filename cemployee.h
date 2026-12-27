@@ -9,10 +9,7 @@ class CEmployee: virtual public CPerson, public CCustomer
 	
 	protected :
 
-	bool CEmployee::parseTag(std::ifstream& file, const std::string& tag, const std::string& value) {
-		if (tag == "employeenr") { this->EmployeeNr = value; return true; }
-		return CCustomer::parseTag(file, tag, value);
-	}
+	bool parseTag(std::ifstream& file, const std::string& tag, const std::string& value);
 
 	public :
 

@@ -74,3 +74,10 @@ int CPerson::load(std::ifstream& file) {
     } while (!file.eof() && tag != "/person");
     return 1;
 }
+
+bool CPerson::parseTag(std::ifstream& file, const std::string& tag, const std::string& value) {
+		if (tag == "name")     { this->Name = value; return true; }
+		if (tag == "address")  { this->Address.load(file); return true; }
+		if (tag == "birthday") { this->Birthday.load(file); return true; }
+    	return false;
+	}
