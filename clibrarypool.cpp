@@ -13,6 +13,8 @@ using namespace std;
 #include "cperson.h"
 #include "cmedium.h"
 #include "clibrary.h"
+#include "ccustomer.h"
+#include "cemployee.h"
 #include "clibrarypool.h"
 
 CPerson *alloc_Mem_Person()
@@ -119,14 +121,15 @@ CLibraryPool::CLibraryPool(const char *filename)
          * load methods assign attributes NOT INITIALIZE,
          * so initialize with dummy values (or standard constructor)
         */
-        
-        if (!tag.compare("chairman"))
-        {
-            CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
-            CDate dummy_date;
-            elPatron = new CPerson("dummy", dummy_address, dummy_date);
-            elPatron->load(file); 
-        }
+
+		if (!tag.compare("chairman"))
+		{
+			CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
+			CDate dummy_date;
+			// employee statt cperson
+			elPatron = new CEmployee("dummy", dummy_address, dummy_date, "", "");
+			elPatron->load(file);
+		}
 
         if (!tag.compare("name"))
             this->Büchereiverband = value;
@@ -142,16 +145,19 @@ CLibraryPool::CLibraryPool(const char *filename)
             }
         }
 
-        if (!tag.compare("customer"))
-        {
-            Customer = alloc_Mem_Person();
+		if (!tag.compare("customer"))
+		{
+			CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
+			CDate dummy_date;
+			
+			Customer = new CCustomer("dummy", dummy_address, dummy_date, "");
 
-            if (Customer)
-            {
-                Customer->load(file);
-                (this->Customer).push_back(Customer);
-            }
-        }
+			if (Customer)
+			{
+				Customer->load(file);
+				(this->Customer).push_back(Customer);
+			}
+		}
             
 
     } while ((!file.eof()) && (line.compare("</libraryPool>"))); // returns false if eof isn't reached
