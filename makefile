@@ -3,7 +3,13 @@ CC = g++
 OBJ = ueb02.o caddress.o cdate.o clocation.o cperson.o ctime.o 
 OBJ_3 = ueb03.o caddress.o cdate.o clocation.o cperson.o ctime.o cmedium.o clibrary.o clibrarypool.o
 OBJ_4 = ueb04.o caddress.o cdate.o clocation.o cperson.o ctime.o cmedium.o clibrary.o clibrarypool.o tools.o
+OBJ_5 = ueb04.o caddress.o cdate.o clocation.o cperson.o ctime.o cmedium.o clibrary.o clibrarypool.o tools.o ccustomer.o cemployee.o
 
+ueb05: $(OBJ_5)
+	$(CC) $(C_FLAGS) -o ueb05 $(OBJ_5)
+
+ueb05.0 : ueb05.cpp
+	$(CC) $(CFLAGS) -c ueb04.cpp
 
 ueb04: $(OBJ_4)
 	$(CC) $(CFLAGS) -o ueb04 $(OBJ_4)
