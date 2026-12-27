@@ -54,7 +54,4 @@ protected:
 	int ageRating;
 	eStatus Status;
 };
-
-//class CPrintedMedium : public CMedium
-
 #endif
