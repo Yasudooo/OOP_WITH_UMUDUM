@@ -16,7 +16,13 @@ class CCustomer: virtual public CPerson
 
 	public :
 
+	CCustomer(string CustomerNr, string name, CAddress Address, CDate Birthday);
+
 	int load(std::ifstream &file);
+
+	void setCustomerNr(string CustomerNr);
+
+	string getCustomerNr();
 
 	virtual ~CCustomer();
 

@@ -13,6 +13,13 @@ using namespace std;
 #include "cperson.h"
 #include "ccustomer.h"
 
+CCustomer::CCustomer(string CustomerNr, string name, CAddress Address, CDate Birthday)
+	: CPerson(name, Address, Birthday){
+
+		this->CustomerNr = CustomerNr;
+}
+
+
 int CCustomer::load(std::ifstream& file) {
     if (!file) { cerr << "Die Datei ist nicht geöffnet.\n"; return -1; }
     string line, tag, value;
@@ -34,5 +41,17 @@ void CCustomer::print(){
 	cout << this->getName() << " " << "(Kundennr.: " << this->CustomerNr << ")" << endl;
 	this->getAddress().print();
 	this->getBirthday().print();
+
+}
+
+void CCustomer::setCustomerNr(string CustomerNr){
+
+	this->CustomerNr  = CustomerNr;
+
+}
+
+string CCustomer::getCustomerNr(){
+
+	return this->CustomerNr;
 
 }

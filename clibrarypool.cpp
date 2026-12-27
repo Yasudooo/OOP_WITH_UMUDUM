@@ -127,7 +127,7 @@ CLibraryPool::CLibraryPool(const char *filename)
 			CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
 			CDate dummy_date;
 			// employee statt cperson
-			elPatron = new CEmployee("dummy", dummy_address, dummy_date, "", "");
+			elPatron = new CEmployee("dummy","dummy", "dummy" ,dummy_address, dummy_date);
 			elPatron->load(file);
 		}
 
@@ -150,7 +150,7 @@ CLibraryPool::CLibraryPool(const char *filename)
 			CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
 			CDate dummy_date;
 			
-			Customer = new CCustomer("dummy", dummy_address, dummy_date, "");
+			Customer = new CCustomer("dummy", "dummy", dummy_address, dummy_date);
 
 			if (Customer)
 			{

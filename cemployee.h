@@ -16,10 +16,14 @@ class CEmployee: virtual public CPerson, public CCustomer
 
 	public :
 
-		CEmployee(string EmployeeNr, string name, CAddress &Address, CDate &Birthday);
+		CEmployee(string EmployeeNr, string CustomerNr, string name, CAddress &Address, CDate &Birthday);
 
 		// load halt
 		int load(std::ifstream &file);
+
+		void setEmployeeNr(string EmployeeNr);
+
+		string getEmployeeNr();
 
 		virtual ~CEmployee();
 

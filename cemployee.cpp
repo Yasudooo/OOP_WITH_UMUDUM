@@ -14,6 +14,13 @@ using namespace std;
 #include "ccustomer.h"
 #include "cemployee.h"
 
+CEmployee::CEmployee(string EmployeeNr, string CustomerNr, string name, CAddress &Address, CDate &Birthday)
+	: CPerson(name, Address, Birthday),CCustomer(CustomerNr, name, Address, Birthday){
+
+	this->EmployeeNr = EmployeeNr;
+
+}
+
 int CEmployee::load(std::ifstream& file) {
     if (!file) { cerr << "Die Datei ist nicht geöffnet.\n"; return -1; }
     string line, tag, value;
@@ -36,4 +43,12 @@ void CEmployee::print(){
 	this->getAddress().print();
 	this->getBirthday().print();
 
+}
+
+void CEmployee::setEmployeeNr(string EmployeeNr){
+	this->EmployeeNr = EmployeeNr;
+}
+
+string CEmployee::getEmployeeNr(){
+	return this->EmployeeNr;
 }
