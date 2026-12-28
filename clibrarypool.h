@@ -5,16 +5,16 @@
 class CLibraryPool
 {
 	string Büchereiverband;
-	CPerson *elPatron;
+	CEmployee *elPatron;
 	vector<CLibrary *> libraryStores;
-	vector<CPerson *> Customer;
+	vector<CCustomer *> Customer;
 
 public:
-	CLibraryPool(string, CPerson *);
+	CLibraryPool(string, CEmployee *);
 	CLibraryPool(const char *);
 	~CLibraryPool();
 	void add(CLibrary *);
-	void add(CPerson *);
+	void add(CCustomer *);
 	void print();
 };
 
