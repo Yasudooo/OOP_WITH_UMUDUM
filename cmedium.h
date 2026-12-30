@@ -2,6 +2,8 @@
 
 #define CMEDIUM_H
 
+#include "clocation.h"
+
 class CMedium
 {
 public:

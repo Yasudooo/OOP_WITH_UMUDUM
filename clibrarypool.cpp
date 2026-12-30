@@ -12,9 +12,9 @@ using namespace std;
 #include "caddress.h"
 #include "cperson.h"
 #include "cmedium.h"
-#include "clibrary.h"
-#include "ccustomer.h"
 #include "cemployee.h"
+#include "ccustomer.h"
+#include "clibrary.h"
 #include "clibrarypool.h"
 
 CPerson *alloc_Mem_Person()
@@ -28,14 +28,24 @@ CPerson *alloc_Mem_Person()
 	return new_element;
 }
 
-CLibrary *alloc_Mem_Library()
+CEmployee *alloc_Mem_Employee()
 {
-	CDate dummy_date;
 	CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
-	CPerson *dummy_person = alloc_Mem_Person();
+	CDate dummy_date;
 
 	// nothrow ensures that if memory cant allocate, that NULL is returned
-	CLibrary *new_element = new (nothrow) CLibrary("dummy", dummy_address, dummy_person);
+	CEmployee *new_element = new (nothrow) CEmployee("dummy", "dummy", "dummy", dummy_address, dummy_date);
+
+	return new_element;
+}
+
+CLibrary *alloc_Mem_Library()
+{
+	CAddress dummy_address("dummy", "dummy", "dummy", "dummy");
+	CEmployee *dummy_employee = alloc_Mem_Employee();
+
+	// nothrow ensures that if memory cant allocate, that NULL is returned
+	CLibrary *new_element = new (nothrow) CLibrary("dummy", dummy_address, dummy_employee);
 
 	return new_element;
 }

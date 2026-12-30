@@ -2,6 +2,12 @@
 
 #define CCUSTOMER_H
 
+#include <string>
+#include <fstream>
+#include "cperson.h"
+#include "caddress.h"
+#include "cdate.h"
+
 class CCustomer: virtual public CPerson
 {
 	private :

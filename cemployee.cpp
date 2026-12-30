@@ -41,13 +41,13 @@ int CEmployee::load(std::ifstream &file)
 CEmployee::~CEmployee()
 {
 
-	cout << "Der Mitarbeiter " << this->getName() << " mit der Nummer " << this->EmployeeNr << " wird zerstört.\n";
+	cout << "Der Mitarbeiter " << this->getName() << " mit der Mitarbeiternummer " << this->EmployeeNr << " wird zerstört.\n";
 }
 
 void CEmployee::print()
 {
 
-	cout << this->getName() << " " << "(Kundennr.: " << this->EmployeeNr << ")" << endl;
+	cout << this->getName() << " " << "(MitarbeiterNr.: " << this->EmployeeNr << ")" << endl;
 	this->getAddress().print();
 	cout << endl;
 	this->getBirthday().print();

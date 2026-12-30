@@ -2,15 +2,22 @@
 
 #define CLIBRARY_H
 
+#include <string>
+#include <vector>
+#include <fstream>
+#include "caddress.h"
+#include "cemployee.h"
+#include "cmedium.h"
+
 class CLibrary
 {
 	string Name;
 	CAddress Address;
-	CPerson *Manager;
+	CEmployee *Manager;
 	vector<CMedium *> Books;
 
 public:
-	CLibrary(string, CAddress, CPerson *);
+	CLibrary(string, CAddress, CEmployee *);
 	~CLibrary();
 	void add(CMedium *);
 	void print();

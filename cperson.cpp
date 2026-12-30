@@ -61,23 +61,42 @@ CPerson::CPerson(string Name, CAddress &Address, CDate &Birthday)
 
 CPerson::~CPerson()
 {
-	cout << "Die Person " << this->Name << " gibt es nicht mehr.\n";
+	cout << "Die Person " << this->Name << " gibt es nicht mehr.\n\n";
 }
 
-int CPerson::load(std::ifstream& file) {
-    if (!file) { cerr << "Die Datei ist nicht geöffnet.\n"; return -1; }
-    string line, tag, value;
-    do {
-        getline(file, line);
-        parseLine(line, tag, value);
-        parseTag(file, tag, value);
-    } while (!file.eof() && tag != "/person");
-    return 1;
-}
-
-bool CPerson::parseTag(std::ifstream& file, const std::string& tag, const std::string& value) {
-		if (tag == "name")     { this->Name = value; return true; }
-		if (tag == "address")  { this->Address.load(file); return true; }
-		if (tag == "birthday") { this->Birthday.load(file); return true; }
-    	return false;
+int CPerson::load(std::ifstream &file)
+{
+	if (!file)
+	{
+		cerr << "Die Datei ist nicht geöffnet.\n";
+		return -1;
 	}
+	string line, tag, value;
+	do
+	{
+		getline(file, line);
+		parseLine(line, tag, value);
+		parseTag(file, tag, value);
+	} while (!file.eof() && tag != "/person");
+	return 1;
+}
+
+bool CPerson::parseTag(std::ifstream &file, const std::string &tag, const std::string &value)
+{
+	if (tag == "name")
+	{
+		this->Name = value;
+		return true;
+	}
+	if (tag == "address")
+	{
+		this->Address.load(file);
+		return true;
+	}
+	if (tag == "birthday")
+	{
+		this->Birthday.load(file);
+		return true;
+	}
+	return false;
+}

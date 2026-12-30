@@ -2,6 +2,12 @@
 
 #define CLIBRARYPOOL_H
 
+#include <string>
+#include <vector>
+#include "clibrary.h"
+#include "cemployee.h"
+#include "ccustomer.h"
+
 class CLibraryPool
 {
 	string Büchereiverband;

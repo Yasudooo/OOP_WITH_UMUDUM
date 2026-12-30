@@ -2,6 +2,8 @@
 
 #define CPERSON_H
 
+#include "cdate.h"
+
 class CPerson
 {
 	string Name;
@@ -9,8 +11,7 @@ class CPerson
 	CDate Birthday;
 
 protected:
-
-	bool parseTag(std::ifstream& file, const std::string& tag, const std::string& value);
+	bool parseTag(std::ifstream &file, const std::string &tag, const std::string &value);
 
 public:
 	// Konstruktoren

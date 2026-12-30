@@ -11,6 +11,8 @@ using namespace std;
 #include "caddress.h"
 #include "cperson.h"
 #include "cmedium.h"
+#include "ccustomer.h"
+#include "cemployee.h"
 #include "clibrary.h"
 #include "tools.h"
 
@@ -34,7 +36,7 @@ void CLibrary::print()
 	}
 }
 
-CLibrary::CLibrary(string Name, CAddress Address, CPerson *Person)
+CLibrary::CLibrary(string Name, CAddress Address, CEmployee *Person)
 	: Name(Name), Address(Address), Manager(Person) {}
 
 void CLibrary::add(CMedium *Mediumprt)
@@ -69,9 +71,9 @@ int CLibrary::load(std::ifstream &file)
 		}
 		else if (tag == "medium")
 		{
-			CMedium *pMedium = new(nothrow) CMedium("", "", CLocation("", ""), 0, (CMedium::eStatus)0); // Speicher reservieren
-			pMedium->load(file);															   // File sachen laden
-			this->Books.push_back(pMedium);													   // Unser neuer Medium an den vektor dranhängen hinten
+			CMedium *pMedium = new (nothrow) CMedium("", "", CLocation("", ""), 0, (CMedium::eStatus)0); // Speicher reservieren
+			pMedium->load(file);																		 // File sachen laden
+			this->Books.push_back(pMedium);																 // Unser neuer Medium an den vektor dranhängen hinten
 		}
 
 	} while ((!file.eof()) && (tag.compare("/library")));

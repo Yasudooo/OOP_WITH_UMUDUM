@@ -2,30 +2,34 @@
 
 #define CEMPLOYEE_H
 
-class CEmployee: virtual public CPerson, public CCustomer
+#include <string>
+#include <fstream>
+#include "cperson.h"
+#include "ccustomer.h"
+#include "caddress.h"
+#include "cdate.h"
+
+class CEmployee : virtual public CPerson, public CCustomer
 {
-	private :
-		string EmployeeNr;
-	
-	protected :
+private:
+	string EmployeeNr;
 
-	bool parseTag(std::ifstream& file, const std::string& tag, const std::string& value);
+protected:
+	bool parseTag(std::ifstream &file, const std::string &tag, const std::string &value);
 
-	public :
+public:
+	CEmployee(string EmployeeNr, string CustomerNr, string name, CAddress &Address, CDate &Birthday);
 
-		CEmployee(string EmployeeNr, string CustomerNr, string name, CAddress &Address, CDate &Birthday);
+	// load halt
+	int load(std::ifstream &file) override;
 
-		// load halt
-		int load(std::ifstream &file);
+	void setEmployeeNr(string EmployeeNr);
 
-		void setEmployeeNr(string EmployeeNr);
+	string getEmployeeNr();
 
-		string getEmployeeNr();
+	virtual ~CEmployee();
 
-		virtual ~CEmployee();
-
-		void virtual print();
-
+	void virtual print();
 };
 
 #endif
