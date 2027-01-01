@@ -129,7 +129,7 @@ bool CMedium::parseTag(std::ifstream &file, const std::string &tag, const std::s
 	}
 	if (tag == "location")
 	{
-		this->location.load(file);
+		this->Location.load(file);
 		return true;
 	}
 	if (tag == "fsk")
