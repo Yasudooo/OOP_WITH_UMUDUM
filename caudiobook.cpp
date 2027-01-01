@@ -32,4 +32,5 @@ bool CAudioBook::parseTag(std::ifstream &file, const string &tag, const string &
 		return true;
 	}
 	return CBook::parseTag(file, tag, value) || CCD::parseTag(file, tag, value);
+	// Erstmal Cbook parsetag -> falls nicht gefunden wird (return false) wird ccd aufgerufen
 }
