@@ -20,7 +20,7 @@ CCustomer::CCustomer(string CustomerNr, string name, CAddress Address, CDate Bir
 	this->CustomerNr = CustomerNr;
 }
 
-int CCustomer::load(std::ifstream &file)
+int CCustomer::load(ifstream &file)
 {
 	if (!file)
 	{

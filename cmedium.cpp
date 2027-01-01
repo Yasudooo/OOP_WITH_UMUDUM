@@ -68,7 +68,7 @@ int CMedium::load(std::ifstream &file)
 	string tag = "";   // Variable für gefundenden <Titel>
 	string value = ""; // Variable für gefundenen >Wert<
 
-	do 
+	do
 	{
 		getline(file, line); // Zeile einlesen
 
@@ -113,4 +113,49 @@ int CMedium::load(std::ifstream &file)
 	} while ((!file.eof()) && (tag.compare("/medium")));
 
 	return 1;
+}
+
+bool CMedium::parseTag(std::ifstream &file, const std::string &tag, const std::string &value)
+{
+	if (tag == "title")
+	{
+		this->Title = value;
+		return true;
+	}
+	if (tag == "signatur")
+	{
+		this->Signature = value;
+		return true;
+	}
+	if (tag == "location")
+	{
+		this->location.load(file);
+		return true;
+	}
+	if (tag == "fsk")
+	{
+		this->ageRating = stoi(value);
+		return true;
+	}
+	if (tag == "status")
+	{
+		if (stoi(value) == 1)
+		{
+			this->Status = CMedium::verfuegbar;
+			return true;
+		}
+
+		if (stoi(value) == 2)
+			this->Status = CMedium::ausgeliehen;
+		return true;
+
+		if (stoi(value) == 4)
+			this->Status = CMedium::bestellt;
+		return true;
+
+		if (stoi(value) == 8)
+			this->Status = reserviert;
+		return true;
+	}
+	return false;
 }

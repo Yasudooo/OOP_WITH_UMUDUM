@@ -49,6 +49,8 @@ public:
 	// std:ifstream ist der Datentyp einer mit Open geöffneten file. Und Differenzierung statt pointer
 	// um nullpointer zu vermeiden. Die Differenzierung garantiert quasi ne File.
 
+	bool parseTag(std::ifstream &file, const std::string &tag, const std::string &value);
+
 protected:
 	string Title;
 	string Signature;
